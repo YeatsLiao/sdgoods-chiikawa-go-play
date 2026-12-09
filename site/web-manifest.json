@@ -7,7 +7,7 @@
     "content/game-content.js": "f6dd49fa05c9836aaab09b78d780e22c6d21670d8e1a62ba89053d59722a8c99",
     "formal-pages.js": "0310e0e47bc02152511a7a25c8e104ce07296cf7c0d3a19d70e7c237159523af",
     "visual-scenes.js": "76895478d2c697c42a1c77ab99c78da0841179cbbcfa5aa58c2860d89265a2c9",
-    "prototype-engine.js": "0072a7eed37cb62d6b3d7631cfcc885aa9aa1707d58659713cc48d7d76491715",
+    "prototype-engine.js": "46dcdebdbd51138028198a98c6bb02cb9e9f8e520ab0eaabbf7db4defb0f25c6",
     "partner-gallery.js": "8a7a2efba508e7790f3e9319dc89f091abf79b8ab100bf575c810d18052b4450",
     "prototype-ui.js": "565bcba4a3f815a3cbac7d248688134e979706b8f3cb82c2466221d49f8f6df6",
     "registry.json": "f9cb4af7c82a5922fff595dd3ae673a7b9190a4bd622a22ce08ab210348b3b7a",
@@ -3656,8 +3656,8 @@
     },
     {
       "file": "docs/design/formal-v1/prototype-engine.js",
-      "bytes": 47599,
-      "sha256": "0072a7eed37cb62d6b3d7631cfcc885aa9aa1707d58659713cc48d7d76491715"
+      "bytes": 47699,
+      "sha256": "46dcdebdbd51138028198a98c6bb02cb9e9f8e520ab0eaabbf7db4defb0f25c6"
     },
     {
       "file": "docs/design/formal-v1/prototype-ui.js",

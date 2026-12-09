@@ -115,6 +115,7 @@
    if(!this.canStart(id))return {ok:false,error:'前面的委托还没有完成'};
    if(this.s.run&&this.s.run.node!==id)return {ok:false,error:'先完成或暂存当前委托，再选择另一个节点'};
    if(this.s.run)return {ok:true,resumed:true};
+   if(this.s.replays?.[id])return this.tx(null,s=>{s.selectedNode=id;s.run=clone(s.replays[id]);});
    const n=this.node(id),attempt=this.s.repeats[id]||0;
    return this.tx(null,s=>{s.selectedNode=id;s.run={node:id,track:'battle',index:0,actions:clone(this.c.rules.battle_flow===1?n.main_steps:n.steps),storyLine:0,route:null,attempt,challenge:`${id}:${attempt}`,lights:[],branchChoices:{},teamHpRatio:1};s.flags.supportUsed=false;
     const receipt='supplies:'+id;if(!s.receipts[receipt]){for(const [item,q] of Object.entries(n.supplies))this.add(s.inventory,item,q);s.receipts[receipt]={revision:s.revision+1};}
