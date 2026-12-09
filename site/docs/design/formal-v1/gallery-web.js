@@ -9,14 +9,14 @@
   $('galleryCast').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.actor===gallery.actor.id));
   const entries=kind==='action'?gallery.actor.clips:gallery.actor.stills;
   const indexKey=gallery.actor.id+kind;
-  if($('galleryClips').dataset.key!==indexKey){$('galleryClips').innerHTML=entries.map(c=>`<button data-clip="${c.id}" aria-pressed="false">${esc(c.label)}<small>${c.type==='action'?c.frames.length+' 帧':'插画'}</small></button>`).join('');$('galleryClips').dataset.key=indexKey;}
+  if($('galleryClips').dataset.key!==indexKey){$('galleryClips').innerHTML=entries.map(c=>`<button data-clip="${c.id}" aria-pressed="false">${esc(c.label)}</button>`).join('');$('galleryClips').dataset.key=indexKey;}
   $('galleryClips').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.clip===gallery.clip.id));
   $('showActions').setAttribute('aria-pressed',kind==='action');$('showStills').setAttribute('aria-pressed',kind==='still');
   $('actorName').textContent=gallery.actor.name;$('clipName').textContent=gallery.clip.label;
   $('togglePlay').disabled=kind==='still'||!ready;$('slowPlay').disabled=kind==='still';$('slowPlay').setAttribute('aria-pressed',gallery.speed===.5);
   $('togglePlay').textContent=kind==='still'?'静态图':gallery.playing?'暂停':'播放';
  }
- function frame(){const f=gallery.frame();if(f.file!==lastFile){$('galleryArt').src=url(f.file);$('galleryArt').alt=gallery.actor.name+' · '+gallery.clip.label;lastFile=f.file;}if(ready)$('galleryStatus').textContent=kind==='still'?'':`${f.index+1} / ${gallery.clip.frames.length} 帧 · ${gallery.speed===.5?'半速':'1倍'}`;}
+ function frame(){const f=gallery.frame();if(f.file!==lastFile){$('galleryArt').src=url(f.file);$('galleryArt').alt=gallery.actor.name+' · '+gallery.clip.label;lastFile=f.file;}if(ready)$('galleryStatus').textContent='';}
  async function load(){
   const token=++loading;ready=false;failed=false;lastFile='';$('galleryArt').hidden=true;$('galleryStatus').textContent='正在准备画面…';$('retryArt').hidden=true;buttons();
   try{await Promise.all(gallery.clip.frames.map(f=>new Promise((resolve,reject)=>{const i=new Image();i.onload=()=>i.decode().then(resolve,reject);i.onerror=()=>reject(Error('image'));i.src=url(f.file);})));if(token!==loading)return;ready=true;previous=performance.now();$('galleryArt').hidden=false;buttons();frame();}

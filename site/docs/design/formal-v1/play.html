@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="小小讨伐队：和吉伊、小八一起出发的单机讨伐游戏。">
   <title>小小讨伐队 · Chiikawa GO</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="site-icon.png">
   <link rel="stylesheet" href="review.css">
   <link rel="stylesheet" href="round-ui.css">
   <link rel="stylesheet" href="formal-pages.css">
@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="player.css">
 </head>
 <body class="playerShell">
-  <header><h1>小小讨伐队</h1><p>和吉伊、小八一起出发</p><nav class="playerTabs" aria-label="网页入口"><a href="player.html" aria-current="page">开始游戏</a><a href="gallery.html">动作画廊</a><a href="about.html">关于与声明</a></nav></header>
+  <header><h1>小小讨伐队</h1><p>和吉伊、小八一起出发</p><nav class="playerTabs" aria-label="网页入口"><a href="player.html" aria-current="page">开始游戏</a><a href="gallery.html">动作画廊</a><a href="about.html">关于</a></nav></header>
   <main class="playLayout">
     <article>
       <div id="screen" class="visual" aria-label="小小讨伐队游戏" tabindex="0"></div>
@@ -25,7 +25,7 @@
       <button id="newJourney">新旅程</button>
       <input id="saveFile" type="file" accept="application/json,.json" hidden>
       <p id="saveInfo" role="status"></p>
-      <details><summary>关于试玩、存档与声明</summary><p>0.3.0-alpha.13 测试试玩 · 声音后置。存档仅在当前浏览器中保存，清理浏览器数据或更换网址前请备份。</p><p>本项目仅供个人学习与非商业交流，不是官方手游。素材、权利归属及使用责任见<a href="about.html">完整声明</a>；在适用法律允许范围内按现状提供。</p></details>
+      <p class="saveHint">存档保存在当前浏览器，换设备或清理数据前记得备份。</p>
       <!-- Shared UI bindings also serve the developer entry; unavailable here. -->
       <div hidden inert aria-hidden="true">
         <select id="speed"><option value="1">1</option></select>
@@ -44,6 +44,7 @@
   <script src="prototype-engine.js"></script>
   <script src="partner-gallery.js"></script>
   <script src="prototype-ui.js"></script>
-<footer class="siteNotice"><p>非官方学习交流项目 · 非商业用途</p><p>项目生成美术不代表官方素材，角色及第三方内容权利归相应权利人所有。</p><a href="about.html">关于、素材与使用声明</a></footer>
+  <script src="player-shell.js"></script>
+<footer class="siteNotice"><p>非官方学习交流项目 · 非商业用途</p></footer>
 </body>
 </html>

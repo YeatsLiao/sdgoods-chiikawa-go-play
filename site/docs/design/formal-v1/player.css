@@ -18,3 +18,7 @@
 
 .playerTabs{display:flex;justify-content:center;gap:12px;margin:16px auto;flex-wrap:wrap}.playerTabs a{font-family:LittleParty,PrototypeSC,sans-serif;color:#614430;text-decoration:none;padding:11px 22px;border-radius:24px;border:1px solid #c7b58d;background:#fff9eb;font-size:16px}.playerTabs [aria-current=page]{background:#e2ecc9;border-color:#91a16a}
 .siteNotice{max-width:680px;margin:12px auto 0;padding:18px 20px 26px;text-align:center;font-family:PrototypeSC,sans-serif;font-size:13px;line-height:1.8;color:#66543c;overflow-wrap:anywhere}.siteNotice p{margin:4px 0}.siteNotice a{display:inline-block;padding:8px 12px;color:#614430;text-underline-offset:4px;min-height:44px;box-sizing:border-box}.playerShell a:focus-visible{outline:3px solid #91a16a;outline-offset:4px}.playerTabs{padding:0 12px}
+
+.playerShell #playCaption:empty,.playerShell #saveInfo:empty{display:none}
+.playerShell .saveTools{padding-top:16px;padding-bottom:0}
+.playerShell .saveHint{font-size:13px;line-height:1.8;color:#66543c;margin:12px auto 0;max-width:30em}

@@ -3561,13 +3561,18 @@
     },
     {
       "file": "docs/design/formal-v1/about.html",
-      "bytes": 4150,
-      "sha256": "2d024ec8fedbc7e78dc068a5b4d26b5616f27d0d76d1b35ec8f8e21db87b3cef"
+      "bytes": 3922,
+      "sha256": "ac507ac8b63d6dfaeec75cafb0831041ee1fe68b137fa2b9f00c6f34fac3ec37"
     },
     {
       "file": "docs/design/formal-v1/content/game-content.js",
       "bytes": 261079,
       "sha256": "b362a58ac5194aefae1d921892dbf3ebae4feb4f6a37d00e69659c16eae413bc"
+    },
+    {
+      "file": "docs/design/formal-v1/favicon.ico",
+      "bytes": 1093,
+      "sha256": "50a4d3c2c47d58fcdaeb6544b1396b5897e6be2dd3433ed7ca0b500782e5e01f"
     },
     {
       "file": "docs/design/formal-v1/fonts/ChiikawaPrototypeSC-Regular.ttf",
@@ -3601,8 +3606,8 @@
     },
     {
       "file": "docs/design/formal-v1/gallery-web.js",
-      "bytes": 4165,
-      "sha256": "5bd82636a7bccfe983083b75910901b30d158f67d28b7380556d48ad743b5153"
+      "bytes": 4026,
+      "sha256": "9eb36a152e38d8a0b3fa21eb1bd1737d5802532fcb290481006106db84a5ce4c"
     },
     {
       "file": "docs/design/formal-v1/gallery.css",
@@ -3611,8 +3616,8 @@
     },
     {
       "file": "docs/design/formal-v1/gallery.html",
-      "bytes": 2214,
-      "sha256": "f3bc80daae836bf3162e0d4a2f2bb7f22b44610f9acbb1d36e1018d49da3f4ce"
+      "bytes": 2204,
+      "sha256": "4db7bab20af5576738616f83b7dedc92a4b1defbe58795277e2f536681b0fc75"
     },
     {
       "file": "docs/design/formal-v1/partner-gallery.js",
@@ -3621,18 +3626,23 @@
     },
     {
       "file": "docs/design/formal-v1/play.html",
-      "bytes": 2972,
-      "sha256": "608dcf8dfc170e366cef4bba70c196f4b36821d4a02ed274494742cf864c52b6"
+      "bytes": 2547,
+      "sha256": "bce58a1b07b50f148541af169f353ced8d3ad74e25e8c886a6b633927464617d"
+    },
+    {
+      "file": "docs/design/formal-v1/player-shell.js",
+      "bytes": 1164,
+      "sha256": "d0fa35c612614fc7d858e4c16a05a4c14418656c6bed166936d583aa4381bbe8"
     },
     {
       "file": "docs/design/formal-v1/player.css",
-      "bytes": 2210,
-      "sha256": "981e28c9d1df6ff259e7ba9b0e17ca6610c93fb7d449a9ac91feeff484be4c30"
+      "bytes": 2452,
+      "sha256": "7c172fdd585645f67328958f0129c367e963c36100d40f2e995b9ac4d0626841"
     },
     {
       "file": "docs/design/formal-v1/player.html",
-      "bytes": 2972,
-      "sha256": "608dcf8dfc170e366cef4bba70c196f4b36821d4a02ed274494742cf864c52b6"
+      "bytes": 2547,
+      "sha256": "bce58a1b07b50f148541af169f353ced8d3ad74e25e8c886a6b633927464617d"
     },
     {
       "file": "docs/design/formal-v1/prototype-engine.js",
@@ -3663,6 +3673,11 @@
       "file": "docs/design/formal-v1/round-ui.css",
       "bytes": 8442,
       "sha256": "9ead33233133ca980823b3ed25489be33a30790c42ad0598f4a0c6ae9c01766b"
+    },
+    {
+      "file": "docs/design/formal-v1/site-icon.png",
+      "bytes": 9293,
+      "sha256": "6d80e9748d0fd02e7fce5b8da84daec53acebad0c0278846e3dde40c24099d9a"
     },
     {
       "file": "docs/design/formal-v1/visual-scenes.js",
