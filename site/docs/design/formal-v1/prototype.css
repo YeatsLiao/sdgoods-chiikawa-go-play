@@ -1,0 +1,86 @@
+.playLayout {display:grid;grid-template-columns:minmax(390px,580px) 300px;justify-content:center;gap:35px;align-items:start}
+.playLayout article {padding:32px 8px}
+.reviewControls {padding:25px;border:1px solid #d0cdb8;background:#f0f0e3;border-radius:23px;font-size:13px;line-height:1.8}
+.reviewControls h2 {font-size:19px;margin:0 0 12px}
+.reviewControls p {font-size:12px;color:#625e47}
+.reviewButtons {display:flex;gap:7px;flex-wrap:wrap}
+.reviewButtons button {font-size:12px;min-height:38px}
+#playCaption {font-size:14px;line-height:1.8;margin-top:25px;min-height:25px;color:#704d39}
+#screen {touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#screen .body {touch-action:pan-y}
+#screen:is([data-page="C03"],[data-page="C04"],[data-page="C05"],[data-page="F02"],[data-page="N01"],[data-page="H01"]) {touch-action:none}
+.playNotice {background:#fff9ebf7;border:1px solid #c5b58b;border-radius:17px;padding:11px;font-size:13px;line-height:19px;min-height:126px}
+.playNotice h4 {font-size:17px;font-weight:400;line-height:23px;margin:0 0 6px}
+.playNotice p {margin:4px 0}
+.playRoster {display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+#screen .friendChip {width:70px;min-height:94px;flex:0 0 70px;padding:3px;border-radius:16px;font-size:13px;line-height:18px;background:#fff9e8f2}
+.friendChip img {display:block;width:58px;height:53px;object-fit:contain;margin:auto}
+.friendChip small {font-size:11px;display:block;line-height:15px}
+#screen .strategyRoster .friendChip:disabled {background:#eae6d5;color:#74624f;border-color:#b5a992}
+#screen .friendChip.chosen {background:#e0ebc5;border-color:#92a063}
+.playGrid {display:grid;grid-template-columns:repeat(5,44px);gap:2px;justify-content:center}
+#screen .playGrass {width:44px;height:44px;min-height:44px;padding:0;border-radius:9px;box-shadow:none;border:1px solid #b3af7c;background:#f5ecca}
+.playGrass img {width:39px;height:37px;object-fit:contain}
+#screen .playGrass.selected {outline:2px solid #af7845;outline-offset:-2px;background:#ffe5a6}
+.playHealth3 {height:65px;top:85px;padding:4px 9px;gap:2px}
+.playHealth3 .healthRow {height:17px}
+.playHealth3 label {font-size:11px;line-height:12px}
+.playHealth3 b {font-size:11px}
+.playSleep {position:absolute;inset:0;background:#3c392f;display:grid;place-content:center;color:#fff2d4;text-align:center;font-size:17px;line-height:26px;z-index:20}
+.playSleep small {font-size:12px}
+.body .sourceTip {font-size:12px;line-height:18px;padding:6px;background:#fff8e9;border-radius:9px;margin:0 0 5px}
+.liveBar {height:12px;background:#ead9ba;border-radius:8px;overflow:hidden;margin:12px 0 0}
+.liveBar i {display:block;height:100%;background:#a9bf78}
+.inlinePortrait {display:flex;align-items:center;gap:8px}
+.inlinePortrait img {width:68px;height:74px;object-fit:contain}
+.liveHeading {font-size:16px;font-weight:400;line-height:22px;margin:0 0 5px}
+.liveSmall {font-size:12px;line-height:18px;margin:0}
+.shieldDamage {color:#446e86}
+.liveCamp {isolation:isolate}
+.growthCard .featureArt {width:68px;height:90px}
+.growthCard p {white-space:nowrap;margin:2px 0}
+#screen button.campBuddy {position:relative;z-index:2;flex:0 0 76px;width:76px;height:96px;min-height:96px;padding:0;border:0;background:transparent;box-shadow:none}
+.campBuddy .campFriend {width:76px;height:92px;object-fit:contain}
+.campProp {position:absolute;z-index:0;object-fit:contain;pointer-events:none}
+.prop-ground {left:26px;bottom:0;width:174px;height:48px}
+.prop-shelter {left:0;top:0;width:226px;height:103px}
+.prop-seat {left:5px;bottom:3px;width:50px;height:42px}
+.prop-table {right:0;bottom:3px;width:55px;height:47px}
+.prop-display {left:2px;top:0;width:44px;height:49px}
+.prop-light {right:0;top:0;width:41px;height:58px}
+.prop-work {left:91px;bottom:0;width:45px;height:39px}
+.feastGroup>div {width:50px;height:45px;text-align:center}
+.feastGroup img {display:block;width:40px;height:32px;margin:auto}
+.feastGroup span {display:block;font-size:11px;line-height:12px}
+/* Scene-first title/camp: existing generated art and incumbent palette only. */
+.sceneText,.sceneImage,#screen button.sceneControl,#screen button.sceneBuddy {position:absolute}
+.sceneText {text-align:center;line-height:1.36;font-weight:400}
+.sceneImage {object-fit:contain;pointer-events:none}
+#screen button.sceneControl {padding:4px 6px;min-width:44px;line-height:20px;font-size:15px}
+#screen button.sceneControl.leaf {background:#e2ecc9;border-color:#92a064}
+#screen button.sceneControl.iconControl {padding:3px 0;font-size:12px;line-height:18px}
+.sceneControl.iconControl img {display:block;width:30px;height:30px;object-fit:contain;margin:auto}
+.sceneControl.iconControl[style*="width:46px"] span {display:none}
+.sceneControl.iconControl[style*="width:46px"] img {margin-top:3px}
+#screen button.sceneBuddy {border:0;padding:0;min-height:44px;background:transparent;box-shadow:none}
+.sceneBuddy img {display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#screen.sceneFirst .scene:after {background:linear-gradient(#fff9e66b,#fff9e610 42%,#fff9e610 64%,#fff7e3a6)}
+.health.battleTeamHealth {left:74px;top:88px;width:140px;height:34px;border:0;padding:4px 8px}
+.health.battleTeamHealth .bar {margin-top:5px}
+.health.battleEnemyHealth {left:218px;top:128px;width:98px;height:auto;min-height:36px;border:0;padding:3px 8px 5px;gap:4px}
+.battleEnemyHealth .healthRow {height:27px}
+.battleEnemyHealth label {justify-content:center;margin-bottom:5px;font-size:0}
+.battleEnemyHealth label b {font-size:11px}
+.health.battleEnemyHealth:has(.bar.shield) {top:100px;min-height:0;padding:3px 8px 5px;gap:3px}
+.battleEnemyHealth:has(.bar.shield) .healthRow {height:20px}
+.battleEnemyHealth:has(.bar.shield) label {margin-bottom:2px}
+.battleEnemyHealth .healthRow:has(.bar.shield) label b:before {content:'盾 ';color:#446e86}
+.battleStage {position:absolute;inset:0;transform:translateY(17px);pointer-events:none}
+@media(max-width:780px){.playLayout {display:flex;flex-direction:column;align-items:center;gap:5px}.playLayout article {width:100%;padding:25px 0 10px}.reviewControls {width:min(100%,420px);margin-bottom:30px}.playLayout {padding:0 12px}}
+@media(max-width:390px){.playLayout article {min-width:0;max-width:100%;margin-left:0;margin-right:0}.playLayout #screen {left:50%;margin:-18px 0 -18px -180px}}
+@media(max-width:350px){.playLayout #screen {transform:scale(.8);margin-top:-36px;margin-bottom:-36px}}
+
+#screen .playGrass {position:relative}
+#screen .playGrass.connected {background:#dbe9bc;border-color:#719653}
+.playGrass small {position:absolute;bottom:0;left:0;right:0;font-size:11px;line-height:14px;background:#fff9e9;color:#614430;border-radius:5px}
+#screen .playGrass.exitCell,#screen .playGrass.entryCell {border:2px solid #719653}

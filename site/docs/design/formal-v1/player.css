@@ -1,0 +1,20 @@
+/* Player entry preserves the existing round screen, generated art and fonts. */
+.playerShell {color:#614430;min-height:100svh}
+.playerShell>header {text-align:center;margin:28px auto 12px}
+.playerShell h1 {font-family:LittleParty,PrototypeSC,sans-serif;font-size:28px}
+.playerShell header p {color:#66543c;font-size:16px;margin:8px 0}
+.playerShell .playLayout {display:flex;flex-direction:column;align-items:center;gap:0;padding:0 16px;max-width:600px}
+.playerShell .playLayout article {width:100%;padding:24px 0 0}
+.playerShell #playCaption {font-size:14px;margin:20px 0 12px;min-height:24px;color:#614430}
+.playerShell .saveTools {width:100%;max-width:420px;text-align:center;padding:8px 0 24px}
+.playerShell .saveTools>button {min-height:44px;margin:4px;padding:8px 12px;font-size:14px;color:#614430}
+.playerShell #saveInfo {font-size:14px;line-height:1.6;margin:12px 0}
+.playerShell details {font-size:14px;line-height:1.7;color:#66543c}
+.playerShell details p {margin:8px auto;max-width:34em}
+.playerShell summary {cursor:pointer;text-underline-offset:3px}
+.playerShell ::selection {background:#e2ecc9;color:#614430}
+@media(max-width:390px){.playerShell .playLayout #screen {left:auto;margin:-18px auto;transform:scale(.9)}.playerShell>header {margin-top:20px}}
+@media(max-width:350px){.playerShell .playLayout #screen {left:50%;margin:-36px 0 -36px -180px;transform:scale(.8)}}
+
+.playerTabs{display:flex;justify-content:center;gap:12px;margin:16px auto;flex-wrap:wrap}.playerTabs a{font-family:LittleParty,PrototypeSC,sans-serif;color:#614430;text-decoration:none;padding:11px 22px;border-radius:24px;border:1px solid #c7b58d;background:#fff9eb;font-size:16px}.playerTabs [aria-current=page]{background:#e2ecc9;border-color:#91a16a}
+.siteNotice{max-width:680px;margin:12px auto 0;padding:18px 20px 26px;text-align:center;font-family:PrototypeSC,sans-serif;font-size:13px;line-height:1.8;color:#66543c;overflow-wrap:anywhere}.siteNotice p{margin:4px 0}.siteNotice a{display:inline-block;padding:8px 12px;color:#614430;text-underline-offset:4px;min-height:44px;box-sizing:border-box}.playerShell a:focus-visible{outline:3px solid #91a16a;outline-offset:4px}.playerTabs{padding:0 12px}

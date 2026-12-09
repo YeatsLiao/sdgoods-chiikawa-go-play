@@ -1,0 +1,35 @@
+.contentList {display:flex;flex-direction:column;gap:5px}
+.contentRow {display:flex;align-items:center;gap:8px;width:100%;min-height:61px;text-align:left;background:#fff9ebf5;border:1px solid #c5b48e;border-radius:15px;padding:7px 9px}
+#screen button.contentRow {font-size:14px;line-height:18px;min-height:61px;padding:7px 9px;box-shadow:none;border:1px solid #c5b48e;border-radius:15px}
+.contentRow>span {min-width:0;flex:1}
+.contentRow strong {display:block;font-size:14px;line-height:19px;font-weight:400}
+.contentRow small {display:block;font-size:11px;line-height:16px;color:#715940}
+.itemArt {width:38px;height:39px;object-fit:contain;flex-shrink:0}
+.featureCard {display:flex;gap:10px;align-items:center;min-height:132px;background:#fff9ebf5;border:1px solid #c7b58d;border-radius:19px;padding:10px}
+.featureArt {width:83px;height:94px;object-fit:contain;flex-shrink:0}
+.featureCard h4 {font-size:17px;font-weight:400;line-height:22px;margin:0 0 7px}
+.featureCard p {font-size:12px;line-height:18px;margin:0}
+.welcomePair {display:flex;justify-content:center;gap:9px;height:103px}
+.welcomePair img {width:90px;height:103px;object-fit:contain}
+.centerCopy {font-size:12px;line-height:18px;text-align:center;margin:7px 0 0;background:#fff9ebdc;border-radius:9px;padding:2px 4px}
+.readyParty {display:flex;justify-content:center;height:70px;gap:12px;background:#fff9ebdb;border-radius:16px}
+.readyParty img {width:59px;height:68px;object-fit:contain}
+.prepSummary {display:flex;justify-content:space-around;font-size:12px;line-height:18px;margin-top:5px;background:#fff9ebeb;border-radius:9px}
+.mechanicStage {position:absolute;top:143px;left:70px;width:230px;height:89px;display:flex;align-items:end;justify-content:space-between}
+.stageHero {width:96px;height:84px;object-fit:contain}
+.stageEnemy {width:113px;height:91px;object-fit:contain}
+.bar.shield i {background:#82aaba}
+.health.threeRows {height:65px;top:85px;padding:4px 9px;gap:2px}
+.health.threeRows .healthRow {height:17px}
+.health.threeRows label {line-height:12px}
+.campPicture {height:103px;position:relative;display:flex;justify-content:center;align-items:end;gap:6px}
+.campFurniture {position:absolute;bottom:0;left:50px;width:145px;height:53px;object-fit:contain}
+.campFriend {width:85px;height:90px;object-fit:contain;position:relative}
+.storyCard {display:flex;align-items:center;gap:5px;min-height:132px;background:#fff9ebf5;border:1px solid #c6b58e;border-radius:19px;padding:10px}
+.storyPortrait {width:76px;height:90px;object-fit:contain;flex-shrink:0}
+.storyCard strong {font-weight:400;font-size:16px;line-height:21px}
+.storyCard p {font-size:13px;line-height:19px;margin:6px 0 0}
+.feastPortraits {display:flex;align-items:end;justify-content:center;flex-wrap:wrap;gap:1px;background:#fff9ebd9;border-radius:18px;height:103px;padding:4px}
+.feastPortraits img {width:50px;height:45px;object-fit:contain}
+.creditCopy {font-size:12px;line-height:19px;text-align:center;background:#fff9ebf2;border-radius:17px;padding:9px}
+.creditCopy p {margin:0 0 9px}

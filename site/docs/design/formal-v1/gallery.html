@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>伙伴动作画廊 · 小小讨伐队</title><link rel="icon" href="data:,">
+ <link rel="stylesheet" href="review.css"><link rel="stylesheet" href="round-ui.css"><link rel="stylesheet" href="gallery.css"><link rel="stylesheet" href="player.css">
+</head>
+<body class="galleryShell">
+ <header><h1>伙伴动作画廊</h1><nav class="playerTabs" aria-label="网页入口"><a href="player.html">开始游戏</a><a href="gallery.html" aria-current="page">动作画廊</a><a href="about.html">关于与声明</a></nav></header>
+ <main>
+  <div id="galleryCast" class="galleryCast" role="group" aria-label="选择伙伴"></div>
+  <section class="galleryWorkspace" aria-label="动作预览">
+   <div class="galleryPreview">
+    <h2 id="actorName"></h2>
+    <figure class="galleryStage"><img id="galleryArt" src="../../assets/partners/hero/idle/00.png" alt="吉伊 · 待机" width="240" height="210" hidden></figure>
+    <h3 id="clipName"></h3><p id="galleryStatus" role="status"></p>
+    <div class="galleryControls" role="group" aria-label="播放控制"><button id="previousClip">上一段</button><button id="togglePlay">暂停</button><button id="nextClip">下一段</button><button id="slowPlay" aria-pressed="false">半速</button></div>
+    <button id="retryArt" hidden>重新加载</button>
+   </div>
+   <div class="galleryIndex"><div class="galleryKinds" role="group" aria-label="作品类型"><button id="showActions" aria-pressed="true">动作动画</button><button id="showStills" aria-pressed="false">角色插画</button></div><div id="galleryClips" class="galleryClips" role="group" aria-label="选择动作"></div></div>
+  </section>
+ </main>
+ <script src="content/game-content.js"></script><script src="partner-gallery.js"></script><script src="gallery-web.js"></script>
+<footer class="siteNotice"><p>非官方学习交流项目 · 非商业用途</p><p>项目生成美术不代表官方素材，角色及第三方内容权利归相应权利人所有。</p><a href="about.html">关于、素材与使用声明</a></footer>
+</body>
+</html>
