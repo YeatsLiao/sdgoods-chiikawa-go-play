@@ -22,3 +22,5 @@
 .playerShell #playCaption:empty,.playerShell #saveInfo:empty{display:none}
 .playerShell .saveTools{padding-top:16px;padding-bottom:0}
 .playerShell .saveHint{font-size:13px;line-height:1.8;color:#66543c;margin:12px auto 0;max-width:30em}
+
+@media(max-width:390px){.playerTabs{gap:8px}.playerTabs a{font-size:14px;padding:10px 16px}}

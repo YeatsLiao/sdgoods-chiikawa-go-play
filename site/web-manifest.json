@@ -3571,8 +3571,8 @@
     },
     {
       "file": "docs/design/formal-v1/favicon.ico",
-      "bytes": 1093,
-      "sha256": "50a4d3c2c47d58fcdaeb6544b1396b5897e6be2dd3433ed7ca0b500782e5e01f"
+      "bytes": 6836,
+      "sha256": "acebbc02d561b9c8eb57d85e1cce3f99ae4ff2ec862968dc3d98af034e5cdbc3"
     },
     {
       "file": "docs/design/formal-v1/fonts/ChiikawaPrototypeSC-Regular.ttf",
@@ -3606,8 +3606,8 @@
     },
     {
       "file": "docs/design/formal-v1/gallery-web.js",
-      "bytes": 4026,
-      "sha256": "9eb36a152e38d8a0b3fa21eb1bd1737d5802532fcb290481006106db84a5ce4c"
+      "bytes": 3991,
+      "sha256": "185584e91a3d2e0229bc514cad2a9c5a66f9a64c8610072c9534b07abe0169ff"
     },
     {
       "file": "docs/design/formal-v1/gallery.css",
@@ -3631,13 +3631,13 @@
     },
     {
       "file": "docs/design/formal-v1/player-shell.js",
-      "bytes": 1164,
-      "sha256": "d0fa35c612614fc7d858e4c16a05a4c14418656c6bed166936d583aa4381bbe8"
+      "bytes": 1146,
+      "sha256": "ebeff9a7e6b60ab4ee752c8afafc66a286595671a1a07d91a96451fde215fa41"
     },
     {
       "file": "docs/design/formal-v1/player.css",
-      "bytes": 2452,
-      "sha256": "7c172fdd585645f67328958f0129c367e963c36100d40f2e995b9ac4d0626841"
+      "bytes": 2522,
+      "sha256": "88a4378757985e01dcd0b327d697d27a1fc376b85502573ea2b156b775281463"
     },
     {
       "file": "docs/design/formal-v1/player.html",
@@ -3676,8 +3676,8 @@
     },
     {
       "file": "docs/design/formal-v1/site-icon.png",
-      "bytes": 9293,
-      "sha256": "6d80e9748d0fd02e7fce5b8da84daec53acebad0c0278846e3dde40c24099d9a"
+      "bytes": 34527,
+      "sha256": "fb335e038f552540c0015368a63d7c9447422f496bacc33a9b2ccf7766115fc0"
     },
     {
       "file": "docs/design/formal-v1/visual-scenes.js",
