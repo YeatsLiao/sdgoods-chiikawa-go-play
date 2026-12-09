@@ -24,3 +24,24 @@
 .playerShell .saveHint{font-size:13px;line-height:1.8;color:#66543c;margin:12px auto 0;max-width:30em}
 
 @media(max-width:390px){.playerTabs{gap:8px}.playerTabs a{font-size:14px;padding:10px 16px}}
+
+/* Hide browser chrome without disabling touch, wheel or keyboard scrolling. */
+html{scrollbar-width:none}*{scrollbar-width:none}::-webkit-scrollbar{display:none}
+.playerShell:not(.aboutShell){height:100dvh;min-height:0;display:flex;flex-direction:column}
+.playerShell:not(.aboutShell)>header{flex:none;margin:12px auto 0}
+.playerShell:not(.aboutShell) h1{font-size:25px;margin:4px 0}
+.playerShell:not(.aboutShell) header p{margin:4px 0;font-size:14px}
+.playerShell:not(.aboutShell) .playerTabs{margin:10px auto;gap:8px}
+.playerShell:not(.aboutShell) .playerTabs a{padding:8px 16px;font-size:14px;min-height:40px}
+.playerShell .playLayout{flex:1;min-height:0;width:100%;margin:0 auto}
+.playerShell .playLayout article{flex:1;min-height:0;width:100%;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.screenFrame{position:relative;width:100%;flex:1;min-height:0}
+.playerShell .playLayout .screenFrame #screen{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%) scale(var(--screen-scale,1));transform-origin:center}
+.playerShell .saveTools{flex:none;padding:4px 0}
+.playerShell .saveTools>button{min-height:40px;margin:2px;padding:7px 10px;font-size:13px}
+.playerShell .saveHint{margin:5px auto 0;font-size:12px;line-height:1.5}
+.playerShell:not(.aboutShell)>.siteNotice{flex:none;margin:0 auto;padding:6px 12px 8px;font-size:12px}
+.playerShell #playCaption{margin:4px 0;font-size:13px;min-height:0;line-height:1.5}
+.playerShell #saveInfo{margin:4px 0;font-size:13px}
+@media(max-height:600px){.playerShell:not(.aboutShell)>header{margin-top:5px}.playerShell:not(.aboutShell) header>p{display:none}.playerShell:not(.aboutShell) .playerTabs{margin:6px auto}.playerShell:not(.aboutShell) h1{font-size:22px}}
+@media(max-height:480px) and (min-width:600px){.playerShell .playLayout{max-width:720px;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px}.playerShell .playLayout article{height:100%}.playerShell .saveTools>button{display:block;margin:6px auto}.playerShell .saveHint{max-width:200px}}

@@ -3626,23 +3626,23 @@
     },
     {
       "file": "docs/design/formal-v1/play.html",
-      "bytes": 2547,
-      "sha256": "bce58a1b07b50f148541af169f353ced8d3ad74e25e8c886a6b633927464617d"
+      "bytes": 2578,
+      "sha256": "2a5085f2cc9787894ec471b9a95458886134517600d6193c7a984ce0b75cbcdc"
     },
     {
       "file": "docs/design/formal-v1/player-shell.js",
-      "bytes": 1146,
-      "sha256": "ebeff9a7e6b60ab4ee752c8afafc66a286595671a1a07d91a96451fde215fa41"
+      "bytes": 2624,
+      "sha256": "4a3c9182c2d07297f6f8c0a8b3b2e2cde61c658e1ffca13c68a37ac27ffb6d80"
     },
     {
       "file": "docs/design/formal-v1/player.css",
-      "bytes": 2522,
-      "sha256": "88a4378757985e01dcd0b327d697d27a1fc376b85502573ea2b156b775281463"
+      "bytes": 4586,
+      "sha256": "b5d1a4a621da0855144675807e25a21e634b6a1a6c9509b84789efc724c86e11"
     },
     {
       "file": "docs/design/formal-v1/player.html",
-      "bytes": 2547,
-      "sha256": "bce58a1b07b50f148541af169f353ced8d3ad74e25e8c886a6b633927464617d"
+      "bytes": 2578,
+      "sha256": "2a5085f2cc9787894ec471b9a95458886134517600d6193c7a984ce0b75cbcdc"
     },
     {
       "file": "docs/design/formal-v1/prototype-engine.js",
