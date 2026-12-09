@@ -1,17 +1,17 @@
 {
-  "version": "0.3.0-alpha.13",
+  "version": "0.3.0-alpha.14",
   "channel": "preview",
   "assets": 704,
   "shared_source_sha256": {
     "registry.js": "f6dd20917784ac6857766b3fa5e881e486b830ee85b6c9f00dba85c74409b300",
-    "content/game-content.js": "b362a58ac5194aefae1d921892dbf3ebae4feb4f6a37d00e69659c16eae413bc",
+    "content/game-content.js": "f6dd49fa05c9836aaab09b78d780e22c6d21670d8e1a62ba89053d59722a8c99",
     "formal-pages.js": "0310e0e47bc02152511a7a25c8e104ce07296cf7c0d3a19d70e7c237159523af",
     "visual-scenes.js": "76895478d2c697c42a1c77ab99c78da0841179cbbcfa5aa58c2860d89265a2c9",
-    "prototype-engine.js": "66938e82e41fd99b901b7128e7497672fbb8d217fb125b546ac5b9129251099e",
+    "prototype-engine.js": "0072a7eed37cb62d6b3d7631cfcc885aa9aa1707d58659713cc48d7d76491715",
     "partner-gallery.js": "8a7a2efba508e7790f3e9319dc89f091abf79b8ab100bf575c810d18052b4450",
-    "prototype-ui.js": "5a8f036e14727ef96eb409c74a94c96af17669c105a6cff3e2df0c2aa87c7e54",
+    "prototype-ui.js": "565bcba4a3f815a3cbac7d248688134e979706b8f3cb82c2466221d49f8f6df6",
     "registry.json": "f9cb4af7c82a5922fff595dd3ae673a7b9190a4bd622a22ce08ab210348b3b7a",
-    "content/game-content.json": "2e8c12aa9ed0a21b1ceb5971c1cc0d90c875e28f9603cc16c21f7f4c389ea71f"
+    "content/game-content.json": "94591a5e70c5e0f4e36f75d41c41a3768948f0eefafb37f57f36944b98a1117b"
   },
   "files": [
     {
@@ -32,7 +32,7 @@
     {
       "file": "README.txt",
       "bytes": 727,
-      "sha256": "42b9e9f9d9b58f9897c2a60d3c2db87ba38d1b77b456a5828d91f46a097f62a5"
+      "sha256": "85312191b78dcd4f431caa55ca3a1934bbd4b440e21fac470fff70636395fd1f"
     },
     {
       "file": "docs/assets/chapter-1/backgrounds/camp-clearing.png",
@@ -3566,8 +3566,8 @@
     },
     {
       "file": "docs/design/formal-v1/content/game-content.js",
-      "bytes": 261079,
-      "sha256": "b362a58ac5194aefae1d921892dbf3ebae4feb4f6a37d00e69659c16eae413bc"
+      "bytes": 279353,
+      "sha256": "f622987af4aee14390a251e30305e11178a235fcbf5328cc8e172d5f6d33006f"
     },
     {
       "file": "docs/design/formal-v1/favicon.ico",
@@ -3576,8 +3576,18 @@
     },
     {
       "file": "docs/design/formal-v1/fonts/ChiikawaPrototypeSC-Regular.ttf",
-      "bytes": 300016,
-      "sha256": "b7e74045ca46d09217a2aeff0d0c7b0e4e6aeef127f1314fba52d7640f5f5af6"
+      "bytes": 305616,
+      "sha256": "79a9635837b14345d4c25f4f3ff28dedd637b506e0b6b3c123bd31322c88516d"
+    },
+    {
+      "file": "docs/design/formal-v1/fonts/ChiikawaPrototypeSC-Web.woff",
+      "bytes": 202916,
+      "sha256": "3819a1463d3e7016f035153bb71da05e0fc62527d66506c2c4e02287d346a851"
+    },
+    {
+      "file": "docs/design/formal-v1/fonts/LittleParty-Web.woff",
+      "bytes": 156516,
+      "sha256": "f3ac479320e559e2eb3ea4bc3a0360d4b865368a137e67f035cf5480ba706447"
     },
     {
       "file": "docs/design/formal-v1/fonts/OFL.txt",
@@ -3626,33 +3636,33 @@
     },
     {
       "file": "docs/design/formal-v1/play.html",
-      "bytes": 2578,
-      "sha256": "2a5085f2cc9787894ec471b9a95458886134517600d6193c7a984ce0b75cbcdc"
+      "bytes": 2863,
+      "sha256": "aeaaa76393bbc7731a2834a339b660b65d34de20b048e05d5fc718aacd0f797f"
     },
     {
       "file": "docs/design/formal-v1/player-shell.js",
-      "bytes": 2624,
-      "sha256": "4a3c9182c2d07297f6f8c0a8b3b2e2cde61c658e1ffca13c68a37ac27ffb6d80"
+      "bytes": 3595,
+      "sha256": "bbd4a022da27f42e98a87da132003123dd4c9f4d9b829f8e92cf531558890583"
     },
     {
       "file": "docs/design/formal-v1/player.css",
-      "bytes": 4586,
-      "sha256": "b5d1a4a621da0855144675807e25a21e634b6a1a6c9509b84789efc724c86e11"
+      "bytes": 6160,
+      "sha256": "34c321a96a4f46aced299c3138ca5c9592b48fee601cf1760797a896b83cf18c"
     },
     {
       "file": "docs/design/formal-v1/player.html",
-      "bytes": 2578,
-      "sha256": "2a5085f2cc9787894ec471b9a95458886134517600d6193c7a984ce0b75cbcdc"
+      "bytes": 2863,
+      "sha256": "aeaaa76393bbc7731a2834a339b660b65d34de20b048e05d5fc718aacd0f797f"
     },
     {
       "file": "docs/design/formal-v1/prototype-engine.js",
-      "bytes": 44555,
-      "sha256": "22a3f577b74a2bcc8c1ee1521f3b47dc6e6a4235ce3474d25e54b752d03756aa"
+      "bytes": 47599,
+      "sha256": "0072a7eed37cb62d6b3d7631cfcc885aa9aa1707d58659713cc48d7d76491715"
     },
     {
       "file": "docs/design/formal-v1/prototype-ui.js",
-      "bytes": 77423,
-      "sha256": "1b88142b467c91dc2a373bf65df00d9993e380c7ed8bc7bcd8ce28b222b26c42"
+      "bytes": 78426,
+      "sha256": "565bcba4a3f815a3cbac7d248688134e979706b8f3cb82c2466221d49f8f6df6"
     },
     {
       "file": "docs/design/formal-v1/prototype.css",
@@ -3666,13 +3676,13 @@
     },
     {
       "file": "docs/design/formal-v1/review.css",
-      "bytes": 3283,
-      "sha256": "0a71e481dcc7a734775d4f680eb7b8cfd1347185e65070c2f2cbab8eb2198450"
+      "bytes": 3275,
+      "sha256": "4e4d81da984cecd1d7e7f0602635a92dc4c483dd8584f9db889b3d79a351e25c"
     },
     {
       "file": "docs/design/formal-v1/round-ui.css",
-      "bytes": 8442,
-      "sha256": "9ead33233133ca980823b3ed25489be33a30790c42ad0598f4a0c6ae9c01766b"
+      "bytes": 8312,
+      "sha256": "a016a5ad1e34521f3d21b166b36cb5f4e73eba4ceb8fd198f61e58a814d2aef7"
     },
     {
       "file": "docs/design/formal-v1/site-icon.png",

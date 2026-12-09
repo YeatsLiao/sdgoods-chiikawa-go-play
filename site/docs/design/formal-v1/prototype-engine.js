@@ -14,7 +14,9 @@
    // the same transactional writer; never reset progress, coins or chosen teams.
    if(!this.loadFailed&&!this.s.partners.partner)this.tx('migration:opening-duo',s=>this.join(s,'partner'));
    if(!this.loadFailed&&this.c.rules.battle_flow===1&&this.s.flags.battleFlowVersion!==1)this.migrateBattleFlow();
+   if(!this.loadFailed&&this.c.rules.battle_flow===1&&this.c.rules.progression&&this.s.flags.balanceRevision!==2)this.tx('migration:progression:2',s=>this.applyProgression(s));
   }
+  applyProgression(s){const scale=this.c.rules.progression.reward_scale,credit=s.completed.reduce((sum,id)=>sum+Math.round(this.node(id).reward.coins*(scale-1)/scale),0);const actual=Math.min(credit,this.c.rules.coins_cap-s.coins);s.coins+=actual;s.flags.balanceCatchupCoins=actual;s.flags.balanceRevision=2;}
   fresh(){return {schema:3,contentVersion:this.c.version,revision:0,clockMs:0,coins:0,completed:[],repeats:{},run:null,receipts:{},
    partners:{hero:{level:1,friendship:0},partner:{level:1,friendship:0}},seen:['hero','partner'],party:['hero','partner'],inventory:{},meals:{},recipes:[],quests:{},furniture:[],placements:{},costumes:[],wearing:{},equipment:{},training:null,
    settings:{auto:true,skill:'guard',priority:'front'},flags:{},counters:{},stories:[],patrol:null,cooking:null,gathering:null,staff:'partner',nextJob:1,bento:null,paidChallenges:{},
@@ -87,11 +89,27 @@
    });
    if(r.ok){if(fromMain&&this.battle)this.parkedBattle=this.battle;this.battle=null;this.weeding=null;}return r;
   }
-  resumeMain(){if(this.s.run?.track!=='commission')return {ok:true};const r=this.tx(null,s=>{s.commissions[s.run.node]=clone(s.run);s.run=s.mainRun||null;delete s.mainRun;});if(r.ok){this.battle=this.parkedBattle||null;this.parkedBattle=null;this.weeding=null;}return r;}
+  resumeMain(){if(this.s.run?.track==='replay')return this.returnFromReplay();if(this.s.run?.track!=='commission')return {ok:true};const r=this.tx(null,s=>{s.commissions[s.run.node]=clone(s.run);s.run=s.mainRun||null;delete s.mainRun;});if(r.ok){this.battle=this.parkedBattle||null;this.parkedBattle=null;this.weeding=null;}return r;}
   claimCommission(){const run=this.s.run;if(run?.track!=='commission'||run.index<run.actions.length)return {ok:false,error:'委托还有目标未完成'};
    if(this.s.coins>=this.c.rules.coins_cap)return {ok:false,error:'金币已满，使用后再收下谢礼'};
    const reward=this.node(run.node).commission_reward,r=this.tx('commission:'+run.node+':first',s=>{s.coins=Math.min(this.c.rules.coins_cap,s.coins+reward.coins);s.commissionCompleted.push(run.node);delete s.commissions[run.node];s.run=s.mainRun||null;delete s.mainRun;});
    if(r.ok){this.battle=this.parkedBattle||null;this.parkedBattle=null;this.weeding=null;}return r;
+  }
+  beginReplay(id){
+   if(!this.s.completed.includes(id))return {ok:false,error:'只能回访已经通关的地点'};
+   if(!this.s.run)return this.beginNode(id);
+   if(this.s.run.track==='commission')return {ok:false,error:'先返回讨伐，再回访旧关'};
+   if(this.s.returnRun)return {ok:false,error:'先完成本次回访，或返回当前讨伐'};
+   const n=this.node(id),r=this.tx(null,s=>{
+    s.returnRun=clone(s.run);s.returnBento=s.bento;s.bento=null;
+    s.run=clone(s.replays?.[id]||{node:id,track:'replay',index:0,actions:clone(n.main_steps),storyLine:0,route:null,attempt:s.repeats[id]||0,challenge:id+':'+(s.repeats[id]||0),lights:[],branchChoices:{},teamHpRatio:1});
+   });
+   if(r.ok){this.battle=null;this.weeding=null;}return r;
+  }
+  returnFromReplay(){
+   if(!this.s.returnRun)return {ok:true};
+   const r=this.tx(null,s=>{(s.replays||(s.replays={}))[s.run.node]=clone(s.run);s.run=s.returnRun;s.bento=s.returnBento||null;delete s.returnRun;delete s.returnBento;});
+   if(r.ok){this.battle=null;this.weeding=null;}return r;
   }
   beginNode(id){
    if(!this.canStart(id))return {ok:false,error:'前面的委托还没有完成'};
@@ -219,7 +237,7 @@
    return this.tx(receipt,s=>{s.coins=Math.min(999999,s.coins+(first?n.reward.coins:n.repeat_reward));if(first){s.completed.push(n.id);for(const [id,q] of Object.entries(n.reward.items))this.add(s.inventory,id,q);for(const f of this.c.furniture)if(f.unlock===n.id&&!s.furniture.includes(f.id))s.furniture.push(f.id);}
     s.repeats[n.id]=(s.repeats[n.id]||0)+1;if(!s.stories.includes('node:'+n.id))s.stories.push('node:'+n.id);if(n.id==='5-4')s.equipment.charm='recovery';if(n.id==='8-8')s.ending.won=true;
     for(const outfit of this.c.costumes)if((s.completed.includes(outfit.unlock)||(outfit.unlock==='post'&&s.ending.won))&&!s.costumes.includes(outfit.id))s.costumes.push(outfit.id);
-    s.run=null;s.bento=null;this.bump(s,'claims');
+    if(s.replays)delete s.replays[n.id];s.run=s.returnRun||null;s.bento=s.returnRun?s.returnBento||null:null;delete s.returnRun;delete s.returnBento;this.bump(s,'claims');
    });
   }
   acceptQuest(id){const q=this.c.quests.find(q=>q.id===id);if(!q||!this.s.completed.includes(q.unlock))return {ok:false,error:'先完成这段主线，再来接委托吧'};return this.tx('quest:accept:'+id,s=>{const baseline=Object.fromEntries(q.conditions.filter(r=>r.type==='counter'&&r.after_accept).map(r=>[r.key,s.counters[r.key]||0]));(s.quests||(s.quests={}))[id]={accepted:true,baseline};});}
@@ -234,6 +252,8 @@
   resume(reason){this.pauses.delete(reason);this.emit();}
   reportViewed(){return this.tx(null,s=>{this.bump(s,'view-report');});}
   skillKind(){return this.s.settings.skill||'guard';}
+  battleHint(enemy){return ({dark:'暗处请带手提灯',shield:'突破更易破盾',wet:'狮萨擅长雨地续航',charge:'蓄力时使用保护',final:'留意蓄力与第二阶段',adds:'便当可协助清理小怪'})[enemy?.mechanic]||'先培养上阵伙伴';}
+  partnerTrait(id){return ({hero:'全队受伤减少8%',partner:'每5秒恢复少量生命',usagi:'普通攻击破盾提高40%',momonga:'延缓敌人出手',kurimanju:'每5秒持续恢复',rakko:'队伍技冷却缩短15%',shisa:'减少湿区伤害并恢复'})[id]||'';}
   partnerStats(id,level=this.s.partners[id]?.level||1){return {power:6+level*3,life:level*14};}
   enemyDamage(amount){const b=this.battle,floor=b.challenge?.rule==='interrupt_goal'&&b.interrupts<b.challenge.value?1:0,actual=Math.min(amount,Math.max(0,b.enemyHp-floor));b.enemyHp-=actual;b.stats.partyDamage+=actual;return actual;}
   heal(amount){const b=this.battle,actual=Math.min(amount,b.maxHp-b.hp);b.hp+=actual;b.stats.healed=(b.stats.healed||0)+actual;return actual;}
@@ -243,7 +263,9 @@
    const st=this.step();if(!challenge&&st?.kind!=='battle')return {ok:false,error:'当前没有待开始的战斗'};
    const challengeDef=challenge?this.c.challenges.find(x=>x.id===challenge):null;if(challenge&&(!this.s.ending.won||!challengeDef))return {ok:false,error:'通关后再来挑战吧'};
    if(challengeDef?.rule==='party_limit'&&this.s.party.length>challengeDef.value)return {ok:false,error:'这项挑战最多上阵两位伙伴'};
-   const enemy=this.c.enemies.find(e=>e.id===(challengeDef?.enemy||st.arg)),challengeKey=challenge||this.s.run.challenge;
+   let enemy=clone(this.c.enemies.find(e=>e.id===(challengeDef?.enemy||st.arg)));const challengeKey=challenge||this.s.run.challenge;
+   if(this.c.rules.battle_flow===1&&this.c.rules.progression&&challenge){enemy.hp*=2;enemy.attack*=2;enemy.shield_hp*=2;}
+   if(this.c.rules.battle_flow===1&&this.c.rules.progression&&!challenge){const rule=this.c.rules.progression,ch=this.node().chapter;enemy.hp=Math.round(enemy.hp*(rule.hp_base+ch*rule.hp_per_chapter));enemy.attack=Math.round(enemy.attack*(rule.attack_base+ch*rule.attack_per_chapter));enemy.shield_hp=Math.round(enemy.shield_hp*(1+ch*.15));}
    const paid=this.tx(null,s=>{if(s.bento&&s.paidChallenges[challengeKey]!==s.bento){if(!(s.meals[s.bento]>0))return {error:'便当还没有做好，也可以先取消便当出发'};s.meals[s.bento]--;s.paidChallenges[challengeKey]=s.bento;if(s.run)s.run.bentoHealed=false;}if(s.run&&s.flags.pendingSupport){s.run.nextSupport=s.flags.pendingSupport;delete s.flags.pendingSupport;}s.flags.lastCheckpoint='before-battle';const seen=s.flags.seenEnemies||(s.flags.seenEnemies=[]);if(!seen.includes(enemy.id))seen.push(enemy.id);});if(!paid.ok)return paid;
    const levelSum=this.s.party.reduce((a,id)=>a+this.s.partners[id].level,0),maxHp=85+levelSum*14;
    const bento=this.s.bento&&this.s.paidChallenges[challengeKey]===this.s.bento?this.s.bento:null,mealEffect=this.recipe(bento)?.effect,support=this.s.run?.nextSupport;
@@ -253,7 +275,7 @@
   }
   castSkill(){const b=this.battle;if(!b||b.outcome||this.pauses.size)return {ok:false,error:'现在不能释放队伍技'};if(b.cooldown>0)return {ok:false,error:'技能还在冷却'};
    if(b.challenge?.rule==='guard_limit'&&this.skillKind()==='guard'&&b.guardCasts>=b.challenge.value)return {ok:false,error:'本次挑战的保护次数用完了'};
-   b.cooldown=this.c.rules.skill_cooldown_ms;b.casts++;
+   b.cooldown=Math.round(this.c.rules.skill_cooldown_ms*(this.s.party.includes('rakko')?.85:1));b.casts++;
    if(this.skillKind()==='guard'){b.guardCasts=(b.guardCasts||0)+1;b.guardUntil=b.elapsed+this.c.rules.guard_ms+(this.s.training==='guard'?900:0);this.cue('guard');}
    else if(this.skillKind()==='break'){const amount=this.partyPower()*2*(this.s.equipment.weapon==='weight'?1.25:1);if(b.shield){const actual=Math.min(b.shield,amount*3);b.shield-=actual;b.stats.shieldDamage+=actual;if(!b.shield){b.interrupts++;b.interruptCycle=b.cycleIndex;}}else{this.enemyDamage(amount);if(['charge','final'].includes(b.enemy.mechanic)&&b.nextEnemy>b.elapsed&&b.nextEnemy-b.elapsed<=1800&&b.interruptCycle!==b.cycleIndex){b.interrupts++;b.interruptCycle=b.cycleIndex;}}this.cue('counter');}
    else{this.heal(Math.round(b.maxHp*.3));this.cue('heal');}this.emit();return {ok:true};
@@ -266,7 +288,7 @@
    if((b.enemy.mechanic==='final'||b.enemy.mechanic==='charge')&&cycle>3900)damage=Math.round(damage*1.4);
    const channel=b.adds.length?'adds':b.shield>0?'shield':'hp';let shownDamage=damage;
    if(b.adds.length){if(b.mealEffect==='sweep'&&b.lastAttackAt<0){shownDamage=b.adds.reduce((sum,h)=>sum+Math.min(h,damage*1.5),0);b.adds=b.adds.map(h=>h-damage*1.5).filter(h=>h>0);}else{shownDamage=Math.min(b.adds[0],damage);b.adds[0]-=damage;if(b.adds[0]<=0)b.adds.shift();}b.stats.addDamage+=shownDamage;}
-   else if(b.shield>0){const shieldDamage=Math.min(b.shield,damage*(this.s.training==='break'?4:1));shownDamage=shieldDamage;b.shield=Math.max(0,b.shield-shieldDamage);b.stats.shieldDamage+=shieldDamage;if(!b.shield&&['shield','final'].includes(b.enemy.mechanic)){b.interruptCycle=b.cycleIndex;b.interrupts++;}}
+   else if(b.shield>0){const shieldDamage=Math.min(b.shield,damage*(this.s.training==='break'?4:this.s.party.includes('usagi')?1.4:1));shownDamage=shieldDamage;b.shield=Math.max(0,b.shield-shieldDamage);b.stats.shieldDamage+=shieldDamage;if(!b.shield&&['shield','final'].includes(b.enemy.mechanic)){b.interruptCycle=b.cycleIndex;b.interrupts++;}}
    else{shownDamage=this.enemyDamage(damage);}
    b.lastDamage={value:shownDamage,channel};
    b.lastAttackAt=b.elapsed;this.cue(counter?'counter':'hit');
@@ -276,8 +298,8 @@
   finishBattle(won){const b=this.battle;if(!b||b.outcome)return;b.outcome=won?'win':'lose';
    if(won){const result=this.tx(b.challenge?null:'battle:'+b.challengeKey+':'+(b.stepId||'challenge'),s=>{this.bump(s,'guards',b.guards);this.bump(s,'interrupts',b.interrupts);if(s.run){this.bump(s,'guards:'+s.run.node,b.guards);this.bump(s,'interrupts:'+s.run.node,b.interrupts);}s.flags.lastReport=clone(b.stats);s.flags.lastBattleMs=b.elapsed;s.flags.lastBattleReport=this.battleReport();
      if(b.challenge){if(!s.challengeClears.includes(b.challenge.id)){s.challengeClears.push(b.challenge.id);s.coins=Math.min(999999,s.coins+b.challenge.coins);}}
-     else if(this.step()?.id===b.stepId){s.run.teamHpRatio=Math.max(.01,b.hp/b.maxHp);s.run.skillCooldown=b.cooldown;s.run.bentoHealed=b.healUsed;s.run.nextSupport=null;this.completeStep(s);}});if(!result.ok)b.outcome='save-failed';}
-   else this.tx(null,s=>{s.flags.lastReport=clone(b.stats);s.flags.lastBattleMs=b.elapsed;s.flags.lastBattleReport=this.battleReport();});
+     else if(this.step()?.id===b.stepId){s.run.teamHpRatio=Math.max(.01,b.hp/b.maxHp);s.run.skillCooldown=b.cooldown;s.run.bentoHealed=b.healUsed;s.run.nextSupport=null;this.completeStep(s);if(this.c.rules.battle_flow===1&&this.c.rules.progression&&s.run.actions.slice(s.run.index).some(a=>a.kind==='battle'))s.run.teamHpRatio=Math.min(1,s.run.teamHpRatio+.10+(s.equipment.charm==='recovery'?.25:0));}});if(!result.ok)b.outcome='save-failed';}
+   else this.tx(null,s=>{if(s.run&&this.c.rules.progression)s.run.teamHpRatio=1;s.flags.lastReport=clone(b.stats);s.flags.lastBattleMs=b.elapsed;s.flags.lastBattleReport=this.battleReport();});
   }
   tickBattle(dt){const b=this.battle;if(!b||b.outcome||this.pauses.size)return;b.elapsed+=dt;b.cooldown=Math.max(0,b.cooldown-dt);
    if(b.cue&&b.elapsed>b.cueUntil)b.cue=null;
@@ -287,9 +309,9 @@
    if(b.counterAt&&b.elapsed>=b.counterAt){b.counterAt=0;this.battleHit(1.6,true);if(b.outcome)return;}
    if(b.enemy.mechanic==='wet'&&Math.floor((b.elapsed-dt)/1000)<Math.floor(b.elapsed/1000)&&b.elapsed%7000>1700){const wet=(b.stage===2?3:2)*(b.challenge?.rule==='wet_multiplier'?b.challenge.value:1)*(this.s.party.includes('shisa')?.6:1);const actual=Math.min(b.hp,wet);b.hp-=actual;b.stats.wetDamage+=actual;}
    if(b.mealEffect==='heal'&&b.hp<b.maxHp*.55&&!b.healUsed){this.heal(b.maxHp*.3);b.healUsed=true;this.cue('heal');}
-   if(Math.floor((b.elapsed-dt)/5000)<Math.floor(b.elapsed/5000)){const regen=(b.mealEffect==='regen'?.04:0)+(this.s.party.includes('kurimanju')?.025:0)+(this.s.party.includes('shisa')?.015:0);this.heal(b.maxHp*regen);}
+   if(Math.floor((b.elapsed-dt)/5000)<Math.floor(b.elapsed/5000)){const regen=(b.mealEffect==='regen'?.04:0)+(this.s.party.includes('kurimanju')?.025:0)+(this.s.party.includes('shisa')?.015:0)+(this.s.party.includes('partner')?.012:0);this.heal(b.maxHp*regen);}
    if(b.elapsed>=b.nextEnemy){const cycle=b.cycleIndex++;b.nextEnemy+=(b.stage===2?3800:4800)*(this.s.party.includes('momonga')?1.12:1);
-    if(b.interruptCycle!==cycle){const raw=b.enemy.attack*(b.stage===2?1.35:1),protectedNow=b.guardUntil>=b.elapsed;let damage=Math.round(raw*(protectedNow?(this.s.equipment.weapon==='handguard'?.1:.2):1));const guarded=protectedNow?raw-damage:0;if(b.mealShield>0){const absorbed=Math.min(damage,b.mealShield);b.mealShield-=absorbed;damage-=absorbed;b.stats.mealAbsorbed+=absorbed;}damage=Math.min(b.hp,damage);b.hp-=damage;b.lastTaken=damage;b.stats.directDamage+=damage;if(protectedNow){b.guards++;b.stats.guardAbsorbed+=guarded;b.counterAt=b.elapsed+300;this.cue('blocked');}else this.cue('hurt');}
+    if(b.interruptCycle!==cycle){const raw=b.enemy.attack*(b.stage===2?1.35:1)*(this.s.party.includes('hero')?.92:1),protectedNow=b.guardUntil>=b.elapsed;let damage=Math.round(raw*(protectedNow?(this.s.equipment.weapon==='handguard'?.1:.2):1));const guarded=protectedNow?raw-damage:0;if(b.mealShield>0){const absorbed=Math.min(damage,b.mealShield);b.mealShield-=absorbed;damage-=absorbed;b.stats.mealAbsorbed+=absorbed;}damage=Math.min(b.hp,damage);b.hp-=damage;b.lastTaken=damage;b.stats.directDamage+=damage;if(protectedNow){b.guards++;b.stats.guardAbsorbed+=guarded;b.counterAt=b.elapsed+300;this.cue('blocked');}else this.cue('hurt');}
    }
    if(b.hp<=0||b.challenge?.rule==='time_limit'&&b.elapsed>b.challenge.value*1000)this.finishBattle(false);
   }
@@ -307,7 +329,7 @@
   exportSave(){if(this.loadFailed)return JSON.stringify({unreadable:true,head:this.storage.getItem(this.key+':head'),slot0:this.storage.getItem(this.key+':slot0'),slot1:this.storage.getItem(this.key+':slot1')},null,2);return JSON.stringify({checksum:hash(JSON.stringify(this.s)),data:this.s},null,2);}
   importSave(text){if(text.length>1048576)return {ok:false,error:'备份文件过大，请选择本游戏导出的存档'};const s=this.decode(text);if(!s)return {ok:false,error:'备份格式或版本不正确，原存档未改动'};
    if(this.loadFailed){try{this.storage.setItem(this.key+':unreadable-backup',this.exportSave());this.loadFailed=false;}catch{return {ok:false,error:'原记录备份失败，没有覆盖存档'};}}
-   const previous=this.s,previousNow=this.now;this.s=s;this.now=s.clockMs;const r=this.tx(null,draft=>{if(this.c.rules.battle_flow===1&&draft.flags.battleFlowVersion!==1){this.applyBattleFlow(draft);draft.receipts['migration:battle-flow:1']={revision:draft.revision+1};}});if(!r.ok){this.s=previous;this.now=previousNow;}else{this.battle=null;this.parkedBattle=null;this.weeding=null;}return r;}
+   const previous=this.s,previousNow=this.now;this.s=s;this.now=s.clockMs;const r=this.tx(null,draft=>{if(this.c.rules.battle_flow===1&&draft.flags.battleFlowVersion!==1){this.applyBattleFlow(draft);draft.receipts['migration:battle-flow:1']={revision:draft.revision+1};}if(this.c.rules.battle_flow===1&&this.c.rules.progression&&draft.flags.balanceRevision!==2){this.applyProgression(draft);draft.receipts['migration:progression:2']={revision:draft.revision+1};}});if(!r.ok){this.s=previous;this.now=previousNow;}else{this.battle=null;this.parkedBattle=null;this.weeding=null;}return r;}
  }
  root.FormalGame=FormalGame;root.FormalMemoryStore=MemoryStore;
  if(typeof module!=='undefined')module.exports={FormalGame,MemoryStore};

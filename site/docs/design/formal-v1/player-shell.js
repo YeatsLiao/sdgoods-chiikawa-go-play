@@ -26,6 +26,20 @@
     if (skip && skip.textContent === '跳过剧情') skip.textContent = '跳过对话';
   }
   new MutationObserver(guideStory).observe(screen, {childList:true,subtree:true});
+  const profiles = document.querySelector('#profilesDialog');
+  document.querySelector('#profilesOpen').onclick = () => {
+    const list = document.querySelector('#profileList');list.replaceChildren();
+    try {
+      CHIIKAWA_PROFILES.list().forEach((record,index) => {
+        const button = document.createElement('button');button.textContent = '旅程 '+(index+1)+' · 已过 '+record.chapter+' 关'+(record.current?' · 当前':'');
+        button.disabled=record.current;button.onclick=()=>{CHIIKAWA_PROFILES.switch(record.key);profiles.close();};list.append(button);
+      });
+      document.querySelector('#profilesError').textContent = '';
+    } catch { document.querySelector('#profilesError').textContent = '暂时无法读取旅程，请先备份当前存档'; }
+    profiles.showModal();
+  };
+  document.querySelector('#profilesClose').onclick = () => profiles.close();
+  document.querySelector('#newJourney').addEventListener('click',()=>profiles.close());
   function tidy() {
     // Page IDs and save revision counters belong to the developer entry.
     const notice = window.PROTOTYPE && PROTOTYPE.game.storageError;

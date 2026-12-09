@@ -45,3 +45,16 @@ html{scrollbar-width:none}*{scrollbar-width:none}::-webkit-scrollbar{display:non
 .playerShell #saveInfo{margin:4px 0;font-size:13px}
 @media(max-height:600px){.playerShell:not(.aboutShell)>header{margin-top:5px}.playerShell:not(.aboutShell) header>p{display:none}.playerShell:not(.aboutShell) .playerTabs{margin:6px auto}.playerShell:not(.aboutShell) h1{font-size:22px}}
 @media(max-height:480px) and (min-width:600px){.playerShell .playLayout{max-width:720px;display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px}.playerShell .playLayout article{height:100%}.playerShell .saveTools>button{display:block;margin:6px auto}.playerShell .saveHint{max-width:200px}}
+
+#profilesDialog{border:1px solid #b7b991;border-radius:20px;background:#fff9eb;color:#614430;width:min(92vw,400px);max-height:85dvh;overflow:auto;padding:20px}
+#profilesDialog::backdrop{background:#453c3055}#profilesDialog h2{font:24px LittleParty,PrototypeSC,sans-serif;margin:0 0 16px}
+#profilesDialog button{min-height:44px;margin:4px;max-width:100%}#profileList{display:grid;gap:8px;margin-bottom:16px}
+/* Keep real touch targets at least 44 CSS px after the circular canvas scales. */
+.playerShell #screen .screenActions{top:calc(360px - 98px / var(--screen-scale,1));height:calc(44px / var(--screen-scale,1))}
+.playerShell #screen .screenActions button{min-height:calc(44px / var(--screen-scale,1))}
+.playerShell #screen .bottomNav{top:calc(360px - 48px / var(--screen-scale,1));left:calc(180px - 48px / var(--screen-scale,1));width:calc(96px / var(--screen-scale,1));gap:calc(8px / var(--screen-scale,1))}
+.playerShell #screen .bottomNav button{width:calc(44px / var(--screen-scale,1));min-width:calc(44px / var(--screen-scale,1));height:calc(44px / var(--screen-scale,1));min-height:calc(44px / var(--screen-scale,1))}
+@media(max-height:520px) and (max-width:599px){.playerShell:not(.aboutShell){height:auto;min-height:100dvh}.playerShell .playLayout{flex:none}.playerShell .playLayout article{flex:none}.playerShell .screenFrame{height:300px;flex:none}.playerShell .saveHint{margin-top:4px}}
+
+.playerShell #screen .body{height:min(136px,calc(232px - 98px / var(--screen-scale,1)))}
+.playerShell #screen .stateLabel{top:calc(360px - 122px / var(--screen-scale,1))}

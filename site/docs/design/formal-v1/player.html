@@ -22,7 +22,8 @@
     <aside class="saveTools" aria-label="存档管理">
       <button id="exportSave">备份存档</button>
       <button id="importSave">恢复存档</button>
-      <button id="newJourney">新旅程</button>
+      <button id="profilesOpen">旅程记录</button>
+      <dialog id="profilesDialog" aria-labelledby="profilesTitle"><h2 id="profilesTitle">我的旅程</h2><div id="profileList"></div><button id="newJourney">开始新旅程</button><button id="profilesClose">回到游戏</button><p id="profilesError" role="status"></p></dialog>
       <input id="saveFile" type="file" accept="application/json,.json" hidden>
       <p id="saveInfo" role="status"></p>
       <p class="saveHint">存档保存在当前浏览器，换设备或清理数据前记得备份。</p>
